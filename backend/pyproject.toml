@@ -1,0 +1,12 @@
+# 後端工具設定(相依套件見 requirements.txt)
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.black]
+target-version = ["py312"]
+line-length = 100

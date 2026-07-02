@@ -1,0 +1,21 @@
+# 社工危險地圖 — 開發用 Docker 組合
+#   backend : Django(GeoDjango)後端 API
+#   資料庫改用外部既有的 postgresql 專案容器(postgresql-db-1,見 D:\docker\PostgreSQL),
+#   不再由本專案自建 db 容器,避免重複佔用空間。
+services:
+  backend:
+    build: ./backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    networks:
+      - default
+      - postgresql_default
+
+networks:
+  postgresql_default:
+    external: true

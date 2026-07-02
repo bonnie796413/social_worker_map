@@ -1,0 +1,29 @@
+# Web 框架
+Django>=5.0,<5.2
+djangorestframework>=3.15,<3.16
+
+# 資料庫(PostgreSQL / PostGIS;GeoDjango 內建於 django.contrib.gis)
+psycopg[binary]>=3.1,<4.0
+
+# 前端 SPA 跨來源
+django-cors-headers>=4.3
+
+# 設定檔 / 環境變數
+django-environ>=0.11
+
+# 身分驗證:Google SSO(OAuth2 / OIDC)
+# [socialaccount] extra 會帶入 requests、pyjwt 等社群登入所需相依
+django-allauth[socialaccount]>=0.61
+
+# 影像處理(縮圖等)
+Pillow>=10.0
+
+# 欄位級加密(姓名/電話)
+cryptography>=42.0
+
+# 正式環境 WSGI 伺服器
+gunicorn>=21.2
+
+# --- 開發工具 ---
+ruff>=0.4
+black>=24.0
